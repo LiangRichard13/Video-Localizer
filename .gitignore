@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 工作区中间产物(不该进仓库)
+lec*/
+dub_clips/
+*.wav
+*.m4a
+*.mp3
+*.mp4
+*.srt
+!references/**/*.md
+
+# 系统
+Thumbs.db
+.DS_Store
