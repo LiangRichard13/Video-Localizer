@@ -15,9 +15,9 @@ YouTube 自动字幕拿不到时，用 faster-whisper 对**英文原声**做本�
    - `-map 0:a:1` 只适用于重处理本技能自己的配音成品（a:0 是中文配音、a:1 是英文原声）——对配音轨识别会产出中英混杂垃圾文本（实测教训）
 2. **识别**：
    ```
-   python -I <scripts>\whisper_to_units.py slice.wav lecNN
+   python -I <scripts>\whisper_to_units.py slice.wav work01
    ```
-   默认 tiny（已缓存）。产出与 parse_srt.py 同构的 `lecNN/units.txt` + `lecNN/en.srt`（词级时间戳合并成 ≤42 词句子单元）。后续翻译/审校/配音流程完全不变。**检测到非英语(p<0.6)会自动停止**——纯中文视频不适用本技能，直接告知用户。
+   默认 tiny（已缓存）。产出与 parse_srt.py 同构的 `work01/units.txt` + `work01/en.srt`（词级时间戳合并成 ≤42 词句子单元）。后续翻译/审校/配音流程完全不变。**检测到非英语(p<0.6)会自动停止**——纯中文视频不适用本技能，直接告知用户。
 3. **模型选择**：
    - `tiny`（默认，已缓存）：90s 实测质量可用（句子完整、时间戳准），CPU 极快；配合 agents.md 的"ASR 强化修正"翻译提示词够打底
    - `small` / `medium`：更准，但**首次下载 460MB/1.5GB 需要稳定网络**——本机直连 HuggingFace 曾三次在 122MB 处断连（与 VPN 状态相关）；下载失败时清缓存 `~/.cache/huggingface/hub/models--Systran--faster-whisper-*` 后在 VPN 开启时重试
